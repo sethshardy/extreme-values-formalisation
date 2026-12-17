@@ -1,0 +1,22 @@
+# Manual workflow; no claim that this has been uploaded or run on GitHub.
+name: Verify paper formalisation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up pinned Lean and Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Build and audit the paper results
+        run: python3 scripts/check.py --build
