@@ -1,0 +1,238 @@
+{
+  "compiler_exit_code": 0,
+  "full_source_build": true,
+  "verified_source_files": 161,
+  "baseline_source_hashes_match": true,
+  "folder_file_counts": {
+    "HardyNearZeros": 96,
+    "HardySupport": 64
+  },
+  "original_proof_bodies_preserved": 517,
+  "baseline_artifacts_hash_checked": false,
+  "paper_map_entries": 24,
+  "documentation_links_checked": true,
+  "audit_source": "scripts/AuditPaper.lean",
+  "audit_source_sha256": "437f2d6b66d8ea17ec230750c58636375a8d5d9eb71989e5acc2bf276182cf9a",
+  "proof_manifest_sha256": "8f282e24039bad483344d4241e613c2cfee363a4b8858b5c1b9b732a110a4ad5",
+  "axiom_log": "validation/axioms.log",
+  "axiom_log_sha256": "b258cdae7b2c0aa6c0458d67ce194adce17b1d64a10ad98aa26e91701f7726b7",
+  "selected_declarations": [
+    {
+      "name": "HardyNearZeros.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.Numerator1Proposition.proposition1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.proposition2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.DenominatorProposition.proposition3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.landau_gonek",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.TwistedZerosProposition.zeros_result2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.PrimeProgression.primes_in_progressions",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.EulerGainProposition.euler_gain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.complex_stirling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.gamma_log_derivative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.chi_stirling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.riemann_von_mangoldt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.local_zero_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.separated_height",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.zeta_log_derivative_local",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.stationary_phase",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.approximate_functional_equation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.grh_character_psi",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.prime_number_theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.ClassicalInputs.weighted_mertens",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.AFEErrorBound.balanced_numerator_decomposition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.analytic_construction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.titchmarsh_second_derivative_bounded",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "name": "HardyNearZeros.titchmarsh_second_derivative_on_pieces",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorryAx": false
+    }
+  ],
+  "scope": "Fresh standard Lean axiom reports. In cached mode unchanged proof bodies retain their prior compilation evidence; this is not a fresh build of every module."
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-10",
+  "lean_toolchain": "leanprover/lean4:v4.24.0",
+  "source_files": 518,
+  "source_hashes_match": true,
+  "cached_artifacts_match_original_hashes": true,
+  "paper_audit_exit_code": 0,
+  "expanded_statement_check_exit_code": 0,
+  "kernel_audit_exit_code": 0,
+  "all_axioms_audit_exit_code": 0,
+  "kernel_checked_theorem_bodies": 5144,
+  "kernel_checked_definition_or_opaque_bodies": 847,
+  "generated_declarations_without_bodies": 24,
+  "axiom_audited_declarations": 6015,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_source_reelaboration_complete": false,
+  "completed_source_rebuild_modules": 131,
+  "compiler_errors_in_completed_module_traces": 0,
+  "source_rebuild_stopped_reason": "Stopped under memory pressure to prioritize direct all-module kernel and axiom audits.",
+  "sha256": {
+    "scripts/AuditPaper.lean": "6adfe56f86099acefa56200a6aa8c3af8a0eaf723f171d5488256a31b70d7093",
+    "scripts/AuditIntegrity.lean": "93d5b1faf22d9257ff836cbad8fd81852c42fef4ff37635c66968bfb6bb00bae",
+    "scripts/AuditKernel.lean": "138b973828e0a74f2b46289b37f0ba7bafa65fbb52b2b1863a62fb194aa76c09",
+    "scripts/AuditAllAxioms.lean": "13a7f04c11f40ca1e89bb9774badec678ffd4d1d4017ea7aee1a2810dd13f2f8",
+    "validation/axioms.log": "b258cdae7b2c0aa6c0458d67ce194adce17b1d64a10ad98aa26e91701f7726b7",
+    "validation/integrity-axioms.log": "854ddc1374430a723a4345d05d959074257beb9f427f86e43878cb8a13035cb2",
+    "validation/kernel-audit.log": "92d6ddf2ac0c523a125139e2c7f6be517e3253745853de708b85ad475d4213e7",
+    "validation/all-axioms-audit.log": "3fec792ffcd76c35bd4fc6200b95a34d7689d7a2db677d9c4de84e4a9eb76151",
+    "validation/proof-manifest.json": "302a8d01c632ae229a593e62cc1844a235f89afdedba566df744a5b4eb000e1f",
+    "validation/post-build-artifact-check.json": "463eb2dc2c4681bfa7be6664004711a889326ecccae6ed3312369f0c5aadc25d"
+  }
+}

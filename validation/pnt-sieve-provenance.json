@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+  "commit": "23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e",
+  "upstream_lean_version": "4.22.0",
+  "local_lean_and_mathlib_version": "4.24.0",
+  "license": "third_party/PNT-LICENSE",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "license_upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/LICENSE",
+  "modules": [
+    {
+      "upstream_path": "PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/AuxResults.lean",
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/AuxResults.lean",
+      "reference_file": "validation/library-reference/PNT422_PrimeNumberTheoremAnd_Mathlib_NumberTheory_Sieve_AuxResults.lean.txt",
+      "reference_sha256": "be807248ea00d1e0d76211a9ebfae8a293c4c11f49426b3ba23f09b2279b331c",
+      "local_file": "HardySupport/PntSieveAux.lean",
+      "local_sha256": "5fe48e855c1a2786ade2fd59a5ba5fbfbe89e69fde636e083209e1e09b3f1a02",
+      "scope": "Full upstream module with compatibility changes"
+    },
+    {
+      "upstream_path": "PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Basic.lean",
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Basic.lean",
+      "reference_file": "validation/library-reference/PNT422_PrimeNumberTheoremAnd_Mathlib_NumberTheory_Sieve_Basic.lean.txt",
+      "reference_sha256": "9920edc7540cb06242a07a4c4085d5060b29d48d3890babae85e6db53cdfa032",
+      "local_file": "HardySupport/PntSieveBasic.lean",
+      "local_sha256": "114906a3ea394ae15334c49e7fe11d2817aabd107c79c1af80a934bd6de5639b",
+      "scope": "Full upstream module with compatibility changes"
+    },
+    {
+      "upstream_path": "PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean",
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean",
+      "reference_file": "validation/library-reference/PNT422_PrimeNumberTheoremAnd_Mathlib_NumberTheory_Sieve_Selberg.lean.txt",
+      "reference_sha256": "c28e6ccfd54af6776a96f0c7ad319a2ad13cb69dac2072ab0f09fe4e89238943",
+      "local_file": "HardySupport/PntSelberg.lean",
+      "local_sha256": "c0d78ffb60ce3b49b7094403624c5c6cea677c331544e948f6eb5268950c83ac",
+      "scope": "Full upstream module with compatibility changes"
+    },
+    {
+      "upstream_path": "PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/SelbergBounds.lean",
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/SelbergBounds.lean",
+      "reference_file": "validation/library-reference/PNT422_PrimeNumberTheoremAnd_Mathlib_NumberTheory_Sieve_SelbergBounds.lean.txt",
+      "reference_sha256": "93e40af152260712ade4709da74495603dd83992ebf5d0be9c6dd45eeb565a6b",
+      "local_file": "HardySupport/PntSelbergBounds.lean",
+      "local_sha256": "a8762258ac7dc2097f60218d934fef84eeff1091b628c307806154065a707263",
+      "scope": "Full upstream module with compatibility changes"
+    },
+    {
+      "upstream_path": "PrimeNumberTheoremAnd/BrunTitchmarsh.lean",
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/BrunTitchmarsh.lean",
+      "reference_file": "validation/library-reference/PNT422_PrimeNumberTheoremAnd_BrunTitchmarsh.lean.txt",
+      "reference_sha256": "bdbb5787ed4b662042932310a0f832bda347d8cccfcf6cbe7c08a95fc4bf96fa",
+      "local_file": "HardySupport/PntBrunTitchmarsh.lean",
+      "local_sha256": "a7e6bbbce8c6235c03e4c2bd0eade8ae9c24b5afc4c0dcad653b53b58906bc01",
+      "scope": "Through primesBetween_le only"
+    }
+  ],
+  "compatibility_changes": [
+    "Open BoundingSieve after Mathlib namespace refactor; give the sieve argument explicitly where inference no longer recovers it.",
+    "Use obtain in place of cases'; update abs_add to abs_add_le.",
+    "Import Algebra.Order.Floor.Semifield for natural division/floor identity and update deprecated ExponentialBounds path.",
+    "Drop unused project asymptotics import and unneeded later prime-counting corollaries from BrunTitchmarsh."
+  ],
+  "verification": "validation/local-pnt-sieve-status.json",
+  "landau_gonek_complete": false,
+  "numerator1_complete": false
+}

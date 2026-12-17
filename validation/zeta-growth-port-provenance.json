@@ -1,0 +1,38 @@
+{
+  "upstream_commit": "127b50e33f6033e2147921167a117af96d9ba4ea",
+  "upstream_license_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/LICENSE",
+  "license_path": "third_party/PNT-LICENSE",
+  "retrieved_license": "validation/library-reference/PNT-current-LICENSE.txt",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "entries": [
+    {
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/EulerMaclaurin.lean",
+      "reference": "validation/library-reference/PNT_PrimeNumberTheoremAnd_EulerMaclaurin.lean.txt",
+      "reference_sha256": "349a2be84b697c6262f57c61a91e739c9d78f45ba73751a1404a21a29e7b6f48",
+      "local_sha256": {
+        "HardySupport/PntEulerMaclaurin.lean": "aa9e767773c8023f24f4b60ffd847ef04d4182f0d9c21d3d26d152df2d415d41"
+      }
+    },
+    {
+      "upstream_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/ZetaBounds.lean",
+      "reference": "validation/library-reference/PNT_PrimeNumberTheoremAnd_ZetaBounds.lean.txt",
+      "reference_sha256": "67553a50b1c45211b22a72e5a4c97f256e8abfeb0e1ecd5921c1e09ca274b6fc",
+      "local_sha256": {
+        "HardyNearZeros/PntZetaSummation.lean": "be3d5c5ad9c49006bd46ef8332a511b496c4d2d38379ae32649181970dbbe488",
+        "HardyNearZeros/PntZetaContinuation.lean": "6b52e63fb00542350daba8a6458373695e763cdcd1fb0d0a8e54e86b3ae4cd5b"
+      }
+    }
+  ],
+  "lean_pin": "leanprover/lean4:v4.24.0",
+  "scope": "First-order Euler--Maclaurin and positive-half-plane zeta continuation only.",
+  "compatibility_changes": [
+    "Local namespaces/imports; omit module/expose/blueprint metadata.",
+    "Use theorem spelling and available convert/congr tactics.",
+    "Older set-notation equality/subset lemmas and explicit root Complex namespace.",
+    "DifferentiableOn replaces holomorphic alias without changing the property.",
+    "Adapt bounded-product and parameter-integral derivative API signatures.",
+    "Explicit complex derivative followed by composition with ofReal."
+  ],
+  "no_unproved_upstream_imports": true,
+  "report": "docs/ZETA_GROWTH_PORT.md"
+}
