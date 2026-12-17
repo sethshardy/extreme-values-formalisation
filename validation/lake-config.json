@@ -1,0 +1,9 @@
+{
+  "command": "lake --reconfigure check-build",
+  "exit_code": 0,
+  "lakefile_sha256": "1d432a1fe61f34e05e55bf46f87fe78a544f15dc6b477f533df4bd3e79ad0c5c",
+  "lean_toolchain": "leanprover/lean4:v4.24.0",
+  "all_retained_modules_selected_by_library_globs": true,
+  "dependency_pins_unchanged": true,
+  "full_proof_source_build_run": false
+}

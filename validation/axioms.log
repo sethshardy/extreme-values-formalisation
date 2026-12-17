@@ -1,0 +1,53 @@
+HardyNearZeros.main : HardyNearZeros.MainClaim
+'HardyNearZeros.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardyNearZeros.Numerator1Proposition.proposition1 : HardyNearZeros.PaperTargets.numerator1
+HardyNearZeros.proposition2 : HardyNearZeros.Numerator2Target.logSquared HardyNearZeros.chiStandard
+HardyNearZeros.DenominatorProposition.proposition3 : HardyNearZeros.DenominatorObligation
+'HardyNearZeros.Numerator1Proposition.proposition1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.proposition2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.DenominatorProposition.proposition3' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardyNearZeros.ClassicalInputs.landau_gonek : HardyNearZeros.LandauGonekObligation
+HardyNearZeros.TwistedZerosProposition.zeros_result2 : HardyNearZeros.TwistedZerosObligation HardyNearZeros.chiStandard
+'HardyNearZeros.ClassicalInputs.landau_gonek' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.TwistedZerosProposition.zeros_result2' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardyNearZeros.PrimeProgression.primes_in_progressions : HardyNearZeros.PrimeProgressionObligation
+HardyNearZeros.EulerGainProposition.euler_gain : HardyNearZeros.EulerGainObligation
+'HardyNearZeros.PrimeProgression.primes_in_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.EulerGainProposition.euler_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.complex_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.gamma_log_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.chi_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.riemann_von_mangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.local_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.separated_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.zeta_log_derivative_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.stationary_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardyNearZeros.ClassicalInputs.approximate_functional_equation : HardyNearZeros.ApproximateFunctionalEquationObligation
+  HardyNearZeros.chiStandard
+'HardyNearZeros.ClassicalInputs.approximate_functional_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HardyNearZeros.ClassicalInputs.grh_character_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.prime_number_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.ClassicalInputs.weighted_mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.AFEErrorBound.balanced_numerator_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HardyNearZeros.analytic_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardyNearZeros.titchmarsh_second_derivative_bounded {a b r M : ℝ} (hab : a ≤ b) (hr : 0 < r) (hM : 0 ≤ M) (F G : ℝ → ℝ)
+  (hF : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ F t) (hF' : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ (deriv F) t)
+  (hcurv : (∀ t ∈ Set.Icc a b, r ≤ deriv (deriv F) t) ∨ ∀ t ∈ Set.Icc a b, deriv (deriv F) t ≤ -r)
+  (hbound : ∀ t ∈ Set.Icc a b, |G t| ≤ M)
+  (hquot : MonotoneOn (fun t => G t / deriv F t) (Set.Icc a b) ∨ AntitoneOn (fun t => G t / deriv F t) (Set.Icc a b)) :
+  IntervalIntegrable (fun t => ↑(G t) * Complex.exp (Complex.I * ↑(F t))) MeasureTheory.volume a b ∧
+    ‖∫ (t : ℝ) in a..b, ↑(G t) * Complex.exp (Complex.I * ↑(F t))‖ ≤ 14 * M / √r
+HardyNearZeros.titchmarsh_second_derivative_on_pieces {a b r M : ℝ} (hab : a ≤ b) (hr : 0 < r) (hM : 0 ≤ M)
+  (F G : ℝ → ℝ) (hF : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ F t)
+  (hF' : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ (deriv F) t)
+  (hcurv : (∀ t ∈ Set.Icc a b, r ≤ deriv (deriv F) t) ∨ ∀ t ∈ Set.Icc a b, deriv (deriv F) t ≤ -r)
+  (hbound : ∀ t ∈ Set.Icc a b, |G t| ≤ M)
+  (hquot : HardySupport.OscillatoryIntegral.QuotientMonotoneOnPieces (deriv F) G a b) :
+  IntervalIntegrable (fun t => ↑(G t) * Complex.exp (Complex.I * ↑(F t))) MeasureTheory.volume a b ∧
+    ‖∫ (t : ℝ) in a..b, ↑(G t) * Complex.exp (Complex.I * ↑(F t))‖ ≤ 14 * M / √r
+'HardyNearZeros.titchmarsh_second_derivative_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.titchmarsh_second_derivative_on_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+{
+  "commit": "0867942e5a66912b3b3a2fe9d7f7201ead9bbdde",
+  "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0867942e5a66912b3b3a2fe9d7f7201ead9bbdde/Mathlib/Analysis/Distribution/SchwartzSpace/CompactSupport.lean",
+  "reference": "validation/library-reference/Mathlib-SchwartzCompactSupport.lean.txt",
+  "sha256": "da19fd1000b387332d59d46d3510ac0867e322d3a7390fef759b1e40c299b5d5",
+  "bytes": 5706,
+  "status": "REFERENCE_ONLY_NOT_COMPILED"
+}

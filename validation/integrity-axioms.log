@@ -1,0 +1,3 @@
+'HardyNearZeros.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.analytic_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardyNearZeros.canonicalZeroSample_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
