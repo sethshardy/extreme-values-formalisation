@@ -11,13 +11,25 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{conjecture}{Conjecture}
 \newtheorem*{xremark}{Remark}
-\newtheorem*{xproposition}{Proposition}
 \newtheorem{remark}{Remark}[theorem]
 \newtheorem{corollary}{Corollary}[theorem]
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{soz}{Zeros Result}
 \newtheorem{pn}{Prime Number Result}
+
+\newtheoremstyle{manualtheorem}
+  {}         
+  {}         
+  {\itshape}
+  {}
+  {\bfseries}
+  {.}
+  { }
+  {\thmname{#1}\thmnote{ #3}}
+\theoremstyle{manualtheorem}
+\newtheorem*{xproposition}{Proposition}
+
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
@@ -28,17 +40,14 @@
 \newcommand{\e}{\mathrm{e}}
 \newcommand*\conj[1]{\overline{#1}}
 \begin{document}
-% Cite FARMER: Currently there are no reasons to doubt the Riemann Hypothesis: The zeta function beyond the realm of computation
-% Cite IVIC: On some reasons for doubting the Riemann hypothesis
 \begin{abstract}
-Assuming the Generalised Riemann hypothesis, we show that the Riemann zeta function can attain extreme values close to its zeros. The proof is self-contained but for classical results, and in particular we use an (unconditional) analogue of the Landau--Gonek formula that may be of independent interest; a special case of this also appears in a recent work of Durkan, Hughes, and Pearce-Crump.
+Under the Generalised Riemann hypothesis, we show that the Riemann zeta function can attain extreme values very close to its zeros. The proof is self-contained except for classical results, and in particular we make use of the Landau--Gonek formula and an analogous twisted version of this formula. A special case of this latter formula also appears in recent work of Durkan, Hughes, and Pearce-Crump.
 \end{abstract}
 \author{Seth Hardy}
-\title{A Note on Extreme values of the Riemann zeta function near zeros}
-\address{Mathematics Institute, Zeeman Building, University of Warwick, Coventry CV4 7AL, England}
-\email{seth.hardy@warwick.ac.uk}
+\title{Extreme values of the Riemann zeta function near zeros}
+\address{Mathematical Institute, Andrew Wiles Building, Radcliffe Observatory Quarter, Woodstock Rd, Oxford OX2 6QW, UK}
+\email{hardy@maths.ox.ac.uk}
 \date{\today}
-\thanks{The author is supported by the Swinnerton-Dyer scholarship at the Warwick Mathematics Institute Centre for Doctoral Training.}
 \maketitle
 \section{Introduction}
 \subsection{Background and main result}
@@ -50,33 +59,33 @@ known as the Euler product for the Riemann zeta function. This formula fails to 
 \[
 \zeta (s) = \frac{e^{A+Bs}}{s (s-1) \Gamma (s/2)} \prod_{\rho} \biggl( 1 - \frac{s}{\rho} \biggr) e^{s/\rho},
 \]
-that holds for all $s \in \C \setminus \{ 0 \} $, for some constants $A, B$, where the product ranges over the non-trivial zeros of the Riemann zeta function (see~\cite[Chapter~8]{Davenport}). A beautiful formula of~\citet{HKGhybrid} shows that, assuming the Riemann hypothesis, the Riemann zeta function can be represented as a hybrid Euler--Hadamard product; their work suggests that, for $t \in [T,2T]$ and $X = e^{\sqrt{\log T}} $, say, we have the approximation
+for some constants $A, B$, where the product ranges over the non-trivial zeros of the Riemann zeta function, that is, those zeros with real part between zero and one (see~\cite[Chapter~8]{Davenport}). Assuming the Riemann hypothesis, a beautiful formula of~\citet{HKGhybrid} shows that the Riemann zeta function can be approximated by a hybrid Euler--Hadamard product, specifically that for $t \in [T,2T]$ and $X = e^{\sqrt{\log T}} $, say, we have the approximation
 \[
 \zeta (1/2 + it) \approx \prod_{p \leq X} {\biggl( 1 - \frac{1}{p^{1/2 + it}} \biggr)}^{-1} \prod_{\gamma : | t - \gamma | \leq 1 / \log X} \bigl( i (t - \gamma) e^{c} \log X \bigr),
 \]
-where the second product ranges over the ordinates $\gamma$ of the non-trivial zeros, and $c$ is the Euler--Mascheroni constant. Taking logarithms and using the fact that there are $\ll \frac{\log T}{\log X} = \sqrt{\log T}$ terms in the product over the zeros, the formula suggests that for typical $t \in [T,2T]$, we might have
+where the second product ranges over the ordinates $\gamma$ of the non-trivial zeros, and $c$ is the Euler--Mascheroni constant. Taking logarithms and using the fact that there are typically $\ll \frac{\log T}{\log X} = \sqrt{\log T}$ terms in the product over the zeros, the formula suggests that for typical $t \in [T,2T]$, we might have
 \[
 \log | \zeta (1/2 + it) | \approx \mathrm{Re} \Biggl( \sum_{p \leq X} \frac{1}{p^{1/2 + it}} \Biggr) + O \bigl( \sqrt{\log T} \bigr) .
 \]
-By modeling ${(p^{-it})}_{p \text{ prime}}$ as independent random variables uniformly distributed on the complex unit circle, one may believe that the first term on the right-hand side is distributed like a Gaussian with mean $0$ and variance $\sim \frac{1}{2} \log \log X$. Assuming that the maximum over $t \in [T,2T]$ corresponds to a maximum of $\approx T$ independent draws of this Gaussian, one arrives at the following conjecture:
+By modelling ${(p^{-it})}_{p \text{ prime}}$ as independent random variables uniformly distributed on the complex unit circle, the first term on the right-hand side is distributed like a Gaussian with mean $0$ and variance $\sim \frac{1}{2} \log \log X$. Assuming that the maximum over $t \in [T,2T]$ corresponds to a maximum of $\approx T$ independent draws of this Gaussian, we arrive at the following conjecture:
 \begin{conjecture}[\citet{FarmerGonekHughes}]
 We have
 \[
-\max_{t \in [0,T]} | \zeta (1/2 + it) | = \exp \biggl( \bigl( 1 + o (1) \bigr) \sqrt{ \frac{1}{2} \log T \log \log T} \biggr) .
+\max_{t \in [T,2T]} | \zeta (1/2 + it) | = \exp \biggl( \bigl( 1 + o (1) \bigr) \sqrt{ \frac{1}{2} \log T \log \log T} \biggr) .
 \]
 \end{conjecture}
-As far as progress towards this conjecture,~\citet[Theorem~2]{MontgomeryExtreme} was able to show that, assuming the Riemann hypothesis, we have
+Towards this conjecture,~\citet[Theorem~2]{MontgomeryExtreme} was able to prove, assuming the Riemann hypothesis, that we have
 \[
 | \zeta (1/2 + it) | \geq \exp \left( \frac{1}{20} \sqrt{ \frac{\log t}{\log \log t}} \right) ,
 \]
-for arbitrarily large $t$, and this result was made unconditional (with changes to the constant $\frac{1}{20}$) by~\citet{BalRam}. Later progress came in the landmark work of~\citet{SoundararajanRes} (discussed below), where it was shown that the constant $\frac{1}{20}$ in Montgomery's result can be taken to be arbitrarily close to $1$, unconditionally. More recently, building on the earlier work of~\citet{Aistleitner},~\citet{BondarenkoSeip} improved these results by a factor of $\sqrt{\log \log \log T}$ in the exponent; the constant in their work has since been improved by de la~\citet{BretTen} by inputting stronger results on Gál (or GCD) sums. 
+for arbitrarily large $t$, and the assumption of the Riemann hypothesis was removed (with changes to the constant $\frac{1}{20}$) by~\citet{BalRam}. Later progress came in the landmark work of~\citet{SoundararajanRes} (discussed below), where it was shown that the constant $\frac{1}{20}$ in Montgomery's result can be taken to be arbitrarily close to $1$, without using the Riemann hypothesis. More recently, building on the earlier work of~\citet{Aistleitner},~\citet{BondarenkoSeip} improved these results by a factor of $\sqrt{\log \log \log T}$ in the exponent; the constant in their work has since been improved by de la~\citet{BretTen} by inputting stronger results on Gál (or GCD) sums. 
 
-In the aforementioned work of~\citet{SoundararajanRes} (in addition to the subsequent works), large values are produced using the ``resonance method'', which we explain in the proceeding section. Pertinent to our work, an important application of the resonance method comes from~\citet[Theorem~1.2]{NgExtremeDeriv}, who showed that there exist arbitrarily large values of $\gamma$ (again, denoting the imaginary part of the non-trivial zeros $\rho$) such that
+In the aforementioned work of~\citet{SoundararajanRes} (in addition to the subsequent works), large values are produced using the ``resonance method'', which we explain in the following section. Pertinent to our work, an important application of the resonance method comes from~\citet[Theorem~1.2]{NgExtremeDeriv}, who showed that there exist arbitrarily large values of $\gamma$ (again, denoting the imaginary part of the non-trivial zeros $\rho$) such that
 \[
-|\zeta' (\rho)| \gg \exp \Biggl( \biggl( \frac{1}{\sqrt{2}} - \varepsilon \biggr) \sqrt{\frac{\log T}{\log \log T}} \Biggr),
+|\zeta' (\rho)| \gg \exp \Biggl( \biggl( \frac{1}{\sqrt{2}} - \varepsilon \biggr) \sqrt{\frac{\log \gamma}{\log \log \gamma}} \Biggr),
 \]
-under the assumption of the Riemann hypothesis and an enlarged zero-free region for Dirichlet $L$-functions. The result suggests that we may still be able to find large values of the Riemann zeta function even when we restrict ourselves to points that are close to a zero. This is the main result of this paper, which we now state.
-\begin{theorem}\label{t:main}% GRH and RH capitalized throughout?
+under the assumption of the Riemann hypothesis and an enlarged zero-free region for Dirichlet $L$-functions. The result suggests that we may still be able to find extreme values of the Riemann zeta function in close proximity to its zeros. Conditionally on the Generalised Riemann hypothesis, the main result of this paper confirms this suggestion in a strong quantitative sense.
+\begin{theorem}\label{t:main}
 Let $\gamma$ denote the ordinates of the non-trivial zeros of the Riemann zeta function, and assume the Generalised Riemann hypothesis for Dirichlet $L$-functions (including the Riemann zeta function). For sufficiently small $\varepsilon > 0$, we have
 \[
 \max_{\gamma \in [T,2T]} \bigl| \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) \bigr| \gg |\delta| \exp \Biggl( \biggl( \frac{1}{\sqrt{5}} - \varepsilon \biggr) \sqrt{\frac{\log T}{\log \log T}} \Biggr),
@@ -86,7 +95,7 @@ uniformly for
 \exp \Biggl( - \biggl( \frac{1}{\sqrt{5}} - \varepsilon \biggr) \sqrt{\frac{\log T}{\log \log T}} \Biggr) \leq |\delta| \leq \frac{1}{\log T \log \log T}.
 \] 
 \end{theorem}
-It may be surprising to some readers that both our result and the result of~\citet{NgExtremeDeriv} assume zero free regions for more general $L$-functions, despite the fact that we are only working with the Riemann zeta function. A nice advantage of our proof, which we outline in the proceeding subsection, is that it illuminates the reasons for this, in addition to the factor $\frac{1}{\sqrt{2}}$ that appears in the result of~\citet{NgExtremeDeriv}. Indeed, with some more work, one may be able to improve the factor of $\frac{1}{\sqrt{5}}$ in our result to $\frac{1}{\sqrt{2}}$. For other results such as moments of the zeta function near zeros, and for estimates on the frequency of large values near zeros, see the works of~\citet[Theorem~1.2]{Kirila} and~\citet[Theorem~1.3]{BettinFazzari}, respectively.
+It may be surprising to some readers that both our result and the result of~\citet{NgExtremeDeriv} assume zero-free regions for more general $L$-functions, despite the fact that we are only working with the Riemann zeta function. A nice advantage of our proof, which we outline in the following subsection, is that it illuminates the reason for this, in addition to the factor $\frac{1}{\sqrt{2}}$ that appears in the result of~\citet{NgExtremeDeriv}. Indeed, with some more work, one may be able to improve the factor of $\frac{1}{\sqrt{5}}$ in our result to $\frac{1}{\sqrt{2}}$. For other results such as moments of the zeta function near zeros, and for estimates on the frequency of large values near zeros, see the works of~\citet[Theorem~1.2]{Kirila} and~\citet[Theorem~1.3]{BettinFazzari}, respectively.
 
 \subsection{Overview of proof}
 We begin by defining a resonator, which is a Dirichlet polynomial
@@ -97,13 +106,13 @@ where $N$ is a parameter chosen later, and $r(n)$ will be the same resonator coe
 \begin{equation}\label{equ:ratio}
 \max_{T < \gamma \leq 2T} \bigl| \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) \bigr| \geq  \frac{\bigl| \sum_{T < \gamma \leq 2T} \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) |R(\gamma + \delta)|^2 \bigr| }{\sum_{T < \gamma \leq 2T} |R(\gamma + \delta)|^2}.
 \end{equation}
-Note that the sum over $\gamma$ counts multiplicity. The goal is therefore to prove an upper bound for the denominator and a lower bound for the numerator; as one may expect, a key limitation is our (in)ability to evaluate averages of long Dirichlet polynomials. 
+Note that the sum over $\gamma$ counts multiplicity. The goal is therefore to prove an upper bound for the denominator and a lower bound for the numerator.
 
 The denominator is straightforward to handle when $N$ is sufficiently small compared to $T$, and this is done in Proposition~\ref{p:denominator}. To evaluate the numerator, we first apply the approximate functional equation, which states that\footnote{Of course, the length depends more precisely on the value of $t$, see~\eqref{equ:AFE}} for any fixed $c \in (0,1)$, for $t \in [T,2T]$, we have 
 \[
-\zeta(1/2 + i t) \approx \sum_{k \leq T^c} \frac{1}{k^{1/2 + i t}} + \chi (1/2 + i t) \sum_{k \leq T^{1-c}} \frac{1}{k^{1/2 - i t}} .
+\zeta(1/2 + i t) \approx \sum_{k \leq T^c} \frac{1}{k^{1/2 + i t}} + \chi (1/2 + i t) \sum_{k \leq T^{1-c}} \frac{1}{k^{1/2 - i t}} ,
 \]
-for any $c \in (0,1)$, where $\chi(s) = \pi^{s - \frac{1}{2}} \frac{\Gamma (\frac{1-s}{2})}{\Gamma (s/2)}$. Assuming the Riemann hypothesis, one is then led to the analysis of two sums, which are roughly of the form
+where $\chi(s) = \pi^{s - \frac{1}{2}} \frac{\Gamma (\frac{1-s}{2})}{\Gamma (s/2)}$. Assuming the Riemann hypothesis, one is then led to the analysis of two sums, which are roughly of the form
 \[
 \sum_{\substack{k \leq T^c \\ m,n \leq N}} \frac{r(m) r(n) \sqrt{n}}{\sqrt{m}} {\biggl( \frac{m}{kn} \biggr)}^{i \delta} \sum_{T < \gamma \leq 2T} \biggl( \frac{m}{kn} \biggr)^{\rho} .
 \]
@@ -115,7 +124,7 @@ To evaluate the first sum, we make use of the Landau--Gonek formula~\cite[Theore
 \[
 \sum_{T < \gamma \leq 2T} x^{\rho} \approx - \frac{T}{2 \pi} \Lambda (x) + O(x \log x T ).
 \]
-In this formula, the Von Mangoldt function $\Lambda$ is extended to the real numbers by taking $\Lambda(x) = 0$ if $x \not \in \N$. An analogous formula holds for $x < 1$ by taking complex conjugates. When applying this formula to the first sum, we obtain an error term of the form
+In this formula, the von Mangoldt function $\Lambda$ is extended to the real numbers by taking $\Lambda(x) = 0$ if $x \not \in \N$. An analogous formula holds for $x < 1$ by taking complex conjugates. When applying this formula to the first sum, we obtain an error term of the form
 \[
 \ll \log T \sum_{\substack{m,n \leq N \\ k \leq T^c  \\ m < kn}} \frac{r(m) r(n) n^{1/2}}{m^{1/2}} \approx T^c N \times \text{Lower order terms},
 \]
@@ -125,7 +134,7 @@ To handle the second sum, we need an analogous formula to the Landau--Gonek form
 \begin{equation}\label{equ:new chi result}
 \sum_{T < \gamma \leq 2 T} \chi (\rho + i \delta) x^{\rho + i \delta} \approx - x \sum_{l : \, l \in (\frac{T}{2 \pi x},\frac{T}{\pi x}]} \Lambda (l) l^{- i \delta} \e ( x l ) + O(x \log T + \sqrt{T} (\log T)^2),
 \end{equation}
-where $\e (\alpha) \coloneqq e^{2 \pi i \alpha}$. Note that the $x=1$, $\delta = 0$ case appeared in recent work of~\citet[Theorem~4]{Pearce-Crump}, and more recently,~\citet{DurHugP-C} have proven a (more precise) version of this formula in the case where $\delta = 0$. The error obtained from applying this formula is of size
+where $\e (\alpha) \coloneqq e^{2 \pi i \alpha}$. Note that the $x=1$, $\delta = 0$ case appeared in recent work of~\citet[Theorem~4]{Pearce-Crump}, and more recently,~\citet{DurHugP-C} have independently proven a (more precise) version of this formula in the case where $\delta = 0$. The error obtained from applying this formula is of size
 \[
 \approx (T^{1-c} + \sqrt{T}) N \times \text{ Lower order terms}.
 \]
@@ -135,16 +144,19 @@ Evaluating our two expressions, one finds that the numerator of~\eqref{equ:ratio
 \[
 |\sum_{T < \gamma \leq 2T} \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) |R(\gamma + \delta)|^2 | = |\mathcal{M}_1 (\delta) + \mathcal{M}_2 (\delta)| + O (E(T)),
 \]
-for some error term $E(T)$. One expects to obtain cancellation between $\mathcal{M}_1 (\delta)$ and $\mathcal{M}_2 (\delta)$, since we know that, when $\delta = 0$, both sides have to equal zero. A direct analysis here is quite difficult, and we instead proceed by applying Taylor's theorem at $\delta = 0$. This allows us to deduce that
+for some error term $E(T)$. One expects to obtain cancellation between $\mathcal{M}_1 (\delta)$ and $\mathcal{M}_2 (\delta)$, since we know that when $\delta = 0$, the left-hand side is zero. In particular, this implies that $\mathcal{M}_1 (0) + \mathcal{M}_2 (0) = O(E(T))$, so applying Taylor's theorem at $\delta = 0$ gives
 \[
-|\mathcal{M}_1 (\delta) + \mathcal{M}_2 (\delta)| = \bigl| \delta \bigl( \mathcal{M}'_1 (0) + \mathcal{M}'_2 (0) \bigr) \bigr| + O \Bigl( \delta^2 \sup_{|\xi| \leq \delta} \bigl(  |\mathcal{M}''_1 (\xi)| + |\mathcal{M}''_2 (\xi)| \bigr) \Bigr) + O (E(T)) .
+|\mathcal{M}_1 (\delta) + \mathcal{M}_2 (\delta)| = \bigl| \delta \bigl( \mathcal{M}'_1 (0) + \mathcal{M}'_2 (0) \bigr) \bigr| + O \Bigl( |\delta|^2 \sup_{|\xi| \leq |\delta|} \bigl(  |\mathcal{M}''_1 (\xi)| + |\mathcal{M}''_2 (\xi)| \bigr) \Bigr) + O (E(T)) .
 \]
-Since we are aiming for a lower bound on the order of magnitude, it suffices to consider only the imaginary parts of $\mathcal{M}_1' (0)$ and $\mathcal{M}_2' (0)$. The important thing that we notice is that the imaginary parts of these quantities share the same sign, so we do not need to worry about them cancelling each other out. Combining lower bounds for the sizes of these terms with upper bounds for $ \mathcal{M}''_1 (\xi)$ and $\mathcal{M}''_2 (\xi)$ gives us our theorem.
+Since we are aiming for a lower bound on the order of magnitude, it suffices to consider only the imaginary parts of $\mathcal{M}_1' (0)$ and $\mathcal{M}_2' (0)$. The important thing that we notice is that the imaginary parts of these quantities share the same sign, so their sum does not experience cancellation. Combining lower bounds for the sizes of these terms with upper bounds for $ \mathcal{M}''_1 (\xi)$ and $\mathcal{M}''_2 (\xi)$ gives us our theorem.
 
 We end the introduction by remarking that it seems like a challenging problem to parallel the work of~\citet{BondarenkoSeip} in our case, in particular because when we evaluate the sums over zeros we no longer have positivity. An alternative approach to proving our theorem could be to make use of recent work of~\citet{BenliElmaNg}, who prove a general result for evaluating the discrete mean value of zeros of products of the zeta function with general Dirichlet polynomials. We do not pursue this, since evaluating the expression there seems difficult in its own right. 
 
-\subsection{AI Declaration}
-The ideas of the proof, the mathematical content, and all of the prose in this article were human-generated. Before submission, ChatGPT 6.0 Pro was used to proofread the paper; the author made some adjustments accordingly.
+\subsection*{AI Declaration}
+The ideas of the proof, the mathematical content, and all of the prose in this article were human-generated. (For context, a first draft of this paper was completed in August 2025.) Before submission, ChatGPT 6.0 Pro was used to proofread the paper, and the author made some adjustments accordingly. The author takes full responsibility for the work.
+
+\subsection*{Acknowledgments}
+The author would like to thank Adam Harper for many useful conversations about this problem and for comments on an earlier draft. Most of this paper was written while the author was supported by the Swinnerton-Dyer scholarship at the Warwick Mathematics Institute Centre for Doctoral Training. This project has also received funding from the European Research Council (ERC) under the European Union’s Horizon Europe programme (grant agreement No 101230920).
 
 \section{Statement of main propositions and deduction of Theorem~\ref{t:main}}
 Let $L = \sqrt{\log N \log \log N}$, where $N$ will be chosen later as a function of $T$ (specifically, we will take $N = T^{1/5-\varepsilon}$). Following~\citet{SoundararajanRes}, we let
@@ -163,7 +175,7 @@ As mentioned in the introduction, to evaluate~\eqref{equ:ratio}, we will apply t
 \begin{equation}\label{equ:AFE}
 \zeta(1/2 + it) = \sum_{k \leq x} \frac{1}{k^{1/2 + it}} + \chi (1/2+it) \sum_{k \leq y} \frac{1}{k^{1/2 - it}} + O(x^{-1/2} \log |t|) + O(y^{-1/2}),
 \end{equation}
-where $\chi(s) =\coloneqq \pi^{s - \frac{1}{2}} \frac{\Gamma (\frac{1-s}{2})}{\Gamma (s/2)}$ is such that $|\chi(1/2 + it)| = 1$ for any $t \in \R$. The majority of the paper will be devoted to proving the following three propositions, from which we will deduce Theorem~\ref{t:main} from~\eqref{equ:ratio}.
+where $\chi(s) = \pi^{s - \frac{1}{2}} \frac{\Gamma (\frac{1-s}{2})}{\Gamma (s/2)}$ is such that $|\chi(1/2 + it)| = 1$ for any $t \in \R$. The majority of the paper will be devoted to proving three propositions, which we state now. After stating them, we will quickly derive Theorem~\ref{t:main}.
 \begin{proposition}[Numerator estimate 1]\label{p:numerator1}
 Assume the Riemann hypothesis. Fix $c \in (0,1)$ and some small $\varepsilon > 0$, and suppose that $N \leq T^{c - \varepsilon}$, $T^{1-c}$. Then for $|\delta| \leq \frac{1}{\log T}$, we have
 \[ 
@@ -209,7 +221,7 @@ where the $o(1)$ term goes to zero uniformly as $T \rightarrow \infty$ for $N$ i
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}, assuming Propositions~\ref{p:numerator1},~\ref{p:numerator2}, and~\ref{p:denominator}]
-Taking $x = (t/2\pi)^{4/5}$ in~\eqref{equ:AFE}, the numerator of the right hand side of~\eqref{equ:ratio} is
+Taking $x = (t/2\pi)^{4/5}$ in the approximate functional equation~\eqref{equ:AFE}, the numerator of the right hand side of~\eqref{equ:ratio} is
 \[
 \sum_{T < \gamma \leq 2T} \sum_{k \leq {(\frac{\gamma + \delta}{2 \pi})}^{4/5}} \frac{| R (\gamma + \delta) |^2}{k^{1/2 + i (\gamma + \delta)}} + \sum_{T < \gamma \leq 2T} \sum_{k \leq {(\frac{\gamma + \delta}{2 \pi})}^{1/5}} \frac{\chi (1/2 + i (\gamma + \delta))}{k^{1/2 - i (\gamma + \delta)}} | R (\gamma + \delta) |^2,
 \]
@@ -222,7 +234,7 @@ seeing as the inner sum over $k$ contains at most one term. Similarly, the contr
 \sum_{T < \gamma \leq 2T} \sum_{k \leq (\gamma / 2 \pi)^{4/5}} \frac{| R(\gamma + \delta) |^2}{k^{1/2 + i (\gamma + \delta)}} + \sum_{T < \gamma \leq 2T} \sum_{k \leq (\gamma / 2 \pi)^{1/5}} \frac{\chi (1/2 + i (\gamma + \delta))}{k^{1/2 - i (\gamma + \delta)}} | R(\gamma + \delta) |^2 \\ 
 + O \biggl( T^{-1/10} \sum_{T < \gamma \leq 2T} | R (\gamma + \delta) |^2 \biggr).
 \end{multline*}
-We now apply Propositions~\ref{p:numerator1} and~\ref{p:numerator2} with $c=4/5$ and $N = T^{1/5 - \varepsilon}$ for some small $\varepsilon > 0$. Noting that the error term in Proposition~\ref{p:numerator2} dominates (this can be seen by completing the sum in the error from Propositon~\ref{p:numerator1} and comparing Euler products), we have
+We now apply Propositions~\ref{p:numerator1} and~\ref{p:numerator2} with $c=4/5$ and $N = T^{1/5 - \varepsilon}$ for some small $\varepsilon > 0$. Noting that the error term in Proposition~\ref{p:numerator2} dominates (this can be seen by completing the sum in the error from Proposition~\ref{p:numerator1} and comparing Euler products), we have
 \begin{multline*}
 \bigl| \sum_{T < \gamma \leq 2T} \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) |R(\gamma + \delta)|^2 \bigr| = | \mathcal{M}_1 (\delta) + \mathcal{M}_2 (\delta) | \\ 
 + O \biggl( T \prod_{p} \bigl( 1 + r(p)^2 \bigr) + T^{-1/10} \sum_{T < \gamma \leq 2T} | R (\gamma + \delta) |^2 \biggr) .
@@ -233,7 +245,7 @@ where $\mathcal{M}_1 (\delta)$, $\mathcal{M}_2 (\delta)$ are as defined in the p
 \]
 Therefore, Taylor expanding the sum $\mathcal{M}_1 (\delta) + \mathcal{M}_2 (\delta)$ around $\delta = 0$ to second order, we have
 \begin{multline*}
-\bigl| \sum_{T < \gamma \leq 2T} \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) |R(\gamma + \delta)|^2 \bigr| = | \delta ( \mathcal{M}'_1 (0) + \mathcal{M}_2' (0) ) | + O \Bigl( \delta^2 \sup_{|\xi| \leq \delta} \bigl( |\mathcal{M}''_1 (\xi)| + |\mathcal{M}_2'' (\xi)|  \bigr) \Bigr) \\ 
+\bigl| \sum_{T < \gamma \leq 2T} \zeta \bigl(1/2 + i (\gamma + \delta) \bigr) |R(\gamma + \delta)|^2 \bigr| = | \delta ( \mathcal{M}'_1 (0) + \mathcal{M}_2' (0) ) | + O \Bigl( |\delta|^2 \sup_{|\xi| \leq |\delta|} \bigl( |\mathcal{M}''_1 (\xi)| + |\mathcal{M}_2'' (\xi)|  \bigr) \Bigr) \\ 
 + O \Biggl( T \prod_{p} \bigl( 1 + r(p)^2 \bigr) + T^{-1/10} \biggl( \sum_{T < \gamma \leq 2T} | R (\gamma) |^2 + \sum_{T < \gamma \leq 2T} | R (\gamma + \delta) |^2 \biggr) \Biggr) .
 \end{multline*}
 We now apply Propositions~\ref{p:numerator1} and~\ref{p:numerator2} to deduce that
@@ -242,7 +254,7 @@ We now apply Propositions~\ref{p:numerator1} and~\ref{p:numerator2} to deduce th
 \]
 and
 \[
-\mathcal{M}''_1 (\xi) + \mathcal{M}_2'' (\xi) \ll T (\log T)^3 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} .
+|\mathcal{M}''_1 (\xi)| + |\mathcal{M}_2'' (\xi)| \ll T (\log T)^3 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} .
 \]
 Here we have made vital use of the fact that the imaginary parts of $\mathcal{M}_1' (0)$ and $\mathcal{M}_2' (0)$ share the same sign, so they display no cancellation. We deduce that
 \begin{multline*}
@@ -266,7 +278,7 @@ The desired result then follows by noting that $\varepsilon$ is arbitrary and th
 
 \section{Tools}
 
-To prove our propositions, we need to evaluate various sums over zeros of the Riemann zeta function. The Landau--Gonek Formula is a classical result that allows us to do this, and this is the first result that we state. The second result provides an analogue of the Landau--Gonek formula when we also introduce a ``twist'' by terms of the form $\chi(\rho + i \delta)$. As mentioned, this formula in the case $\delta = 0$ has recently been proved independently in a preprint of~\citet[Theorem~5]{DurHugP-C}. The result takes some effort to prove, but follows by standard techniques (making use of contour integration, the functional equation, and the method of the stationary phase) known to experts. The final tool that we need, Prime Number Result~\ref{l:primes in ap}, allows us to (conditionally) evaluate twisted sums over primes in arithmetic progressions. This will be useful in evaluating the resulting expression from our application of Zeros Result~\ref{l:chi term evaluation}.
+To prove our propositions, we need to evaluate various sums over zeros of the Riemann zeta function. The Landau--Gonek Formula is a classical result that allows us to do this, and this is the first result that we state. The second result provides an analogue of the Landau--Gonek formula when we also introduce a twist by terms of the form $\chi(\rho + i \delta)$. As mentioned, this formula has recently been proved independently in the case $\delta = 0$ by~\citet[Theorem~5]{DurHugP-C}. The result takes some effort to prove, but follows by standard techniques (making use of contour integration, the functional equation, and stationary phase methods). The final tool that we need, Prime Number Result~\ref{l:primes in ap}, allows us to evaluate twisted sums over primes in arithmetic progressions under the Generalised Riemann hypothesis. This will be useful in evaluating the resulting expression from our application of Zeros Result~\ref{l:chi term evaluation}.
 
 \begin{soz}[Landau--Gonek Formula]\label{l:lg}
 Let $x,T > 1$. Then
@@ -291,7 +303,7 @@ where $\e (x) \coloneqq e^{2 \pi i x}$ and the implied constant is uniform in $\
 It is possible to remove a power of $\log T$ from the error term $\sqrt{T} (\log T)^2$ in the above result if we assume the stronger upper bound $x \leq T^{1 - \varepsilon}$ for some fixed $\varepsilon > 0$.
 \end{xremark}
 \begin{proof}
-Before embarking on the proof, we recall some necessary formula. First of all, we have
+Before embarking on the proof, we recall some useful facts. First of all, we have
 \begin{equation}\label{equ:chi as exponential}
 \chi (s) = e^{\frac{i \pi}{4}} {\Bigl( \frac{t}{2 \pi} \Bigr)}^{1/2 - \sigma} \exp \bigl( - it \log (t/2\pi e) \bigr) \bigl( 1 + O(t^{-1}) \bigr),
 \end{equation} 
@@ -309,7 +321,7 @@ To begin the proof, we choose $A', B' \in \mathcal{T}$ such that $|A'-A| \leq 1$
 \[
 \sum_{A < \gamma \leq B} \chi (\rho + i \delta) x^{\rho + i\delta} = \sum_{A' < \gamma \leq B'} \chi (\rho + i \delta) x^{\rho + i\delta} + O(\sqrt{T} (\log T)),
 \]
-so it suffices to prove the desired result with $A'$ and $B'$ in place of $A$ and $B$. Let $I$ be the rectangular contour defined by following the lines $I_1$ from $-\frac{1}{\log T} + i (B'+\delta)$ to $-\frac{1}{\log T} + i(A'+\delta)$, $I_2$ from $-\frac{1}{\log T} + i(A'+\delta)$ to $1 + \frac{1}{\log T} + i(A'+\delta)$, $I_3$ from $1 + \frac{1}{\log T} + i(A'+\delta)$ to $1 + \frac{1}{\log T} + i(B'+\delta)$, and $I_4$ from $1 + \frac{1}{\log T} + i(B'+\delta)$ to $-\frac{1}{\log T} + i(B'+\delta)$. By Cauchy's integral formula, we have
+so it suffices to prove the desired result with $A'$ and $B'$ in place of $A$ and $B$. Let $I$ be the rectangular contour defined by following the lines $I_1$ from $-\frac{1}{\log T} + i (B'+\delta)$ to $-\frac{1}{\log T} + i(A'+\delta)$, $I_2$ from $-\frac{1}{\log T} + i(A'+\delta)$ to $1 + \frac{1}{\log T} + i(A'+\delta)$, $I_3$ from $1 + \frac{1}{\log T} + i(A'+\delta)$ to $1 + \frac{1}{\log T} + i(B'+\delta)$, and $I_4$ from $1 + \frac{1}{\log T} + i(B'+\delta)$ to $-\frac{1}{\log T} + i(B'+\delta)$. By the residue theorem, we have
 \[
 \sum_{A' < \gamma \leq B'} \chi (\rho + i \delta) x^{\rho + i\delta} = \frac{1}{2 \pi i} \int_{I} \chi(s) x^{s} \frac{\xi'}{\xi} (s - i \delta) \, d s ,
 \]
@@ -355,10 +367,10 @@ The functional equation tells us that $\xi (s) = \xi (1-s) $, from which it foll
 \[
 \frac{1}{2 \pi i} \int_{I_1} \chi(s) x^{s} \frac{\xi'}{\xi} (s - i \delta) \, d s = - \frac{1}{2 \pi i} \int_{I_1} \chi(s) x^{s} \frac{\xi'}{\xi} (1-s + i \delta) \, d s .
 \]
-Appling~\eqref{equ:chi as exponential} and~\eqref{equ:xi log deriv} and writing our line integral explicitly, the above is equal to
+Applying~\eqref{equ:chi as exponential} and~\eqref{equ:xi log deriv} and writing our line integral explicitly, the above is equal to
 \begin{align}\label{equ:I1 chi expanded}
 &\frac{e^{\pi i/4} x^{- \frac{1}{\log T}}}{2 \pi} \int_{A}^{B} \biggl( \frac{t}{2 \pi} \biggr)^{1/2 + \frac{1}{\log T}} \exp \Bigl( - i t \log (t / 2 \pi e x) \Bigr) \frac{\zeta'}{\zeta} \Bigl( 1 + \frac{1}{\log T} - it + i \delta \Bigr) \, dt \\ 
-&+ O \biggl( \int_{A}^{B} \biggl( \frac{t}{2 \pi} \biggr)^{1/2 + \frac{1}{\log T}} \exp \Bigl( - i t \log (t / 2 \pi e x) \Bigr) \Bigl( \frac{1}{2} \log (t/2) + \frac{i \pi}{4} - \frac{1}{2} \log \pi \Bigr) \, d t + \sqrt{T} (\log T)^2 \biggr) . \notag
+&+ O \biggl( \int_{A}^{B} \biggl( \frac{t}{2 \pi} \biggr)^{1/2 + \frac{1}{\log T}} \exp \Bigl( - i t \log (t / 2 \pi e x) \Bigr) \Bigl( \frac{1}{2} \log (t/2) - \frac{i \pi}{4} - \frac{1}{2} \log \pi \Bigr) \, d t + \sqrt{T} (\log T)^2 \biggr) . \notag
 \end{align}
 Here we have removed the parts of the integral between $A, A'+\delta$ and $B, B'+\delta$ using the triangle inequality. We now apply the following lemma:
 \begin{lemma}\label{l:stationary phase}
@@ -379,7 +391,7 @@ E(r,A,B) \ll B^{\sigma - 1/2} + \frac{A^{\sigma + 1/2}}{|A-2\pi r| + A^{1/2}} + 
 \begin{proof}
 Similarly to~\cite[Lemma~1]{CGGsimplezeros}, this is implicit in~\citet[Lemmas~2 and~3]{GonekMV}. Note that our result has a negative argument in the exponential, which is obtained by conjugating the result there.
 \end{proof}
-Seeing as $x \leq \frac{T}{50}$, it follows immediately from this lemma that the second term in~\eqref{equ:I1 chi expanded} is $O(\sqrt{T} \log T)$. Note that this may not be the case if we allowed $x$ to be larger than $A/2\pi \geq T/4\pi$. Substituting this back into~\eqref{equ:reduction to I1}, we shown overall that $\sum_{A < \gamma \leq B} \chi (\rho + i \delta) x^{\rho + i\delta}$ is equal to
+Seeing as $x \leq \frac{T}{50}$, it follows immediately from this lemma that the oscillatory integral in the second term in~\eqref{equ:I1 chi expanded} is $O(\sqrt{T} \log T)$. Note that this may not be the case if we allowed $x$ to be larger than $A/2\pi \geq T/4\pi$. Substituting this back into~\eqref{equ:reduction to I1}, we have shown overall that $\sum_{A < \gamma \leq B} \chi (\rho + i \delta) x^{\rho + i\delta}$ is equal to
 \[
 \frac{e^{\pi i/4} x^{- \frac{1}{\log T}}}{2 \pi} \int_{A}^{B} \biggl( \frac{t}{2 \pi} \biggr)^{1/2 + \frac{1}{\log T}} \exp \Bigl( - i t \log (t / 2 \pi e x) \Bigr) \frac{\zeta'}{\zeta} \Bigl( 1 + \frac{1}{\log T} - it + i \delta \Bigr) \, dt .
 \]
@@ -392,7 +404,7 @@ and by Lemma~\ref{l:stationary phase}, this is
 - x \sum_{A / 2 \pi x < l \leq B/ 2 \pi x} \Lambda(l) l^{- i \delta} \e (l x) \\
 + O \biggl( \sum_{l=1}^{\infty} \frac{\Lambda (l)}{l^{1 + \frac{1}{\log T}}} \Bigl( T^{1/2} + \frac{T^{3/2}}{|A - 2 \pi x l| + T^{1/2}} + \frac{T^{3/2}}{|B - 2 \pi x l| + T^{1/2}} \Bigr) \biggr) .
 \end{multline*}
-It remains to show that this final ``big Oh'' term is $\ll (x + \sqrt{T}) \log T $. The contribution from the first term in the innermost parenthesis to the error term is 
+It remains to show that this final ``big Oh'' term is $\ll x \log T + \sqrt{T} (\log T)^2$. The contribution from the first term in the innermost parenthesis to the error term is 
 \[
 \sqrt{T} \frac{\zeta'}{\zeta} \Bigl( 1 + \frac{1}{\log T} \Bigr) \ll \sqrt{T} (\log T),
 \]
@@ -433,28 +445,38 @@ and for $\chi$ a non-principal Dirichlet character modulo $q$, we have
 \[
 \sum_{n \leq x} \Lambda(n) \chi(n) n^{it} \ll (1 + |t|) x^{1/2} {(\log x)}^2.
 \]
-Inserting these formula into the first equation proves the result.
+Inserting these formulas into the first equation proves the result.
 \end{proof}
 
 \section{Proof of Proposition~\ref{p:numerator1}}
-We wish to estimate
-\[
-\sum_{T < \gamma \leq 2T} \sum_{k \leq (\gamma / 2 \pi)^c} \frac{| R(\gamma + \delta) |^2}{k^{1/2 + i (\gamma + \delta)}} .
+In this section, we prove Proposition~\ref{p:numerator1}, which we restate below. Recall that $R(t) = \sum_{n \leq N} r(n) n^{-it}$, where $r(n)$ is the multiplicative function defined in~\eqref{equ:resonator definition}. As mentioned, the proof is mainly an application of the Landau--Gonek formula, Zeros Result~\ref{l:lg}.
+\begin{xproposition}[\ref{p:numerator1}]
+Assume the Riemann hypothesis. Fix $c \in (0,1)$ and some small $\varepsilon > 0$, and suppose that $N \leq T^{c - \varepsilon}$, $T^{1-c}$. Then for $|\delta| \leq \frac{1}{\log T}$, we have
+\[ 
+\sum_{T < \gamma \leq 2T} \sum_{k \leq {(\gamma / 2 \pi)}^c} \frac{| R(\gamma + \delta) |^2}{k^{1/2 + i (\gamma + \delta)}} = \mathcal{M}_1 (\delta) + O \biggl( T (\log T)^2 {\biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)}^2 \biggr),
 \]
-Applying definitions and changing the order of summation, this is equal to
+where the error is uniform in $\delta$ and $\varepsilon$, and $\mathcal{M}_1 (\delta)$ is a twice-differentiable function satisfying
+\[
+\mathrm{Im} \bigl( \mathcal{M}_1' (0) \bigr) \geq c_1 T (\log T)^2 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} ,
+\]
+for some positive constant $c_1 > 0$ depending only on $\varepsilon$, and
+\[
+\mathcal{M}_1'' (\xi) \ll T (\log T)^3 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}},
+\]
+uniformly for $|\xi| \leq \frac{1}{\log T}$.
+\end{xproposition}
+\begin{proof}[Proof of Proposition~\ref{p:numerator1}]
+Applying definitions and changing the order of summation, the left-hand side in our proposition is equal to
 \[
 \sum_{T < \gamma \leq 2T} \sum_{k \leq {(\gamma/2\pi)}^c} \frac{1}{k^{1/2 + i (\gamma + \delta)}} \sum_{m,n \leq N} r(m) r(n) m^{i (\gamma + \delta)} n^{-i (\gamma + \delta)} .
 \]
-Separating the terms depending on the relative sizes of $m$ and $kn$, and bringing the sum over $\gamma$ to the inside, this is equal to
+Separating the terms depending on the relative sizes of $m$ and $kn$, and bringing the sum over $\gamma$ to the inside, this is
 \begin{multline}
 \bigl( N(2T) - N(T) \bigr) \sum_{\substack{k \leq N \\ n \leq N/k}} \frac{r(n) r(kn)}{\sqrt{k}} +  \sum_{\substack{m,n \leq N \\ k \leq {(T/2\pi)}^c \\ m < kn}} \frac{r(m) r(n) m^{i \delta}}{k^{1/2 + i \delta} n^{i \delta}} \sum_{T < \gamma \leq 2T} {\biggl( \frac{m}{kn} \biggr)}^{i \gamma} + \label{equ:num1} \\ 
 \sum_{\substack{m,n \leq N \\ {(T/2\pi)}^c < k \leq (T/\pi)^c \\ m < kn}} \frac{r(m) r(n) m^{i \delta}}{k^{1/2 + i \delta} n^{i \delta}} \sum_{2 \pi k^{1/c} \leq \gamma \leq 2T} {\biggl( \frac{m}{kn} \biggr)}^{i \gamma} + \sum_{\substack{m,n \leq N \\ k \leq N \\ m > kn }} \frac{r(m) r(n) m^{i \delta}}{k^{1/2 + i \delta} n^{i \delta}} \sum_{T < \gamma \leq 2T} {\biggl( \frac{m}{kn} \biggr)}^{i \gamma},
 \end{multline}
 where we recall that $N(T)$ denotes the number of non-trivial zeros of the Riemann zeta function up to height $T$. Here we have used the assumption that $N \leq T^{c - \varepsilon}$, which allows us to drop the restriction $k \leq {(T/2\pi)}^c$ in the first and last terms. Note that the first term corresponds to the main term in~\cite{SoundararajanRes}. In our case, we expect the other terms to contribute significantly owing to the proximity to a zero. By the Landau--Gonek formula, Zeros Result~\ref{l:lg}, the second and third terms are
-\begin{equation}\label{equ:m below kn}
-\begin{split}
-& - \frac{T}{2 \pi} \sum_{\substack{m,n \leq N \\ k \leq {(T/2\pi)}^c \\ m < kn}} \frac{r(m) r(n) \Lambda (kn/m) m^{1/2 + i \delta}}{k^{1 +  i \delta} n^{1/2 + i \delta}} \\ & - \sum_{\substack{m,n \leq N \\ {(T/2\pi)}^c < k \leq {(T/\pi)}^c  \\ m < kn}} \Bigl( \frac{T}{\pi} - k^{1/c} \Bigr) \frac{r(m) r(n) \Lambda (kn/m) m^{1/2 + i \delta}}{k^{1 + i \delta} n^{1/2 + i \delta}} ,
-\end{split}
+\begin{equation}\label{equ:m below kn} - \frac{T}{2 \pi} \sum_{\substack{m,n \leq N \\ k \leq {(T/2\pi)}^c \\ m < kn}} \frac{r(m) r(n) \Lambda (kn/m) m^{1/2 + i \delta}}{k^{1 +  i \delta} n^{1/2 + i \delta}} - \sum_{\substack{m,n \leq N \\ {(T/2\pi)}^c < k \leq {(T/\pi)}^c  \\ m < kn}} \Bigl( \frac{T}{\pi} - k^{1/c} \Bigr) \frac{r(m) r(n) \Lambda (kn/m) m^{1/2 + i \delta}}{k^{1 + i \delta} n^{1/2 + i \delta}} ,
 \end{equation}
 plus an error of size
 \begin{multline*}
@@ -473,11 +495,11 @@ The terms where $k$ is a multiple of $m'$ contribute
 \[
 \ll T^c \log T \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(n') r(m') n'^{1/2}}{m'^{3/2}} \ll T^c N \log T {\biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)}^2 ,
 \]
-where, to obtain the second bound, we use the trivial bound $\frac{n'^{1/2}}{m'^{3/2}} \leq N \frac{1}{\sqrt{n'm'}}$, and then recombine the sum over $d$ with the sums over $n'$ and $m'$. For the contribution from the case where $k$ is not a multiple of $m'$, we split the sum over $k$ into intervals of length $m'$, of which there are $\ll T^c / m'$. Then lower bounding $\langle kn'/m' \rangle$ by $\| kn'/m' \|$, the distance from $kn'/m'$ to the nearest integer, we can bound the contribution from this case by 
+where, to obtain the second bound, we use the trivial bound $\frac{n'^{1/2}}{m'^{3/2}} \leq \frac{N}{d \sqrt{n'm'}}$, and then recombine the sum over $d$ with the sums over $n'$ and $m'$. For the contribution from the case where $k$ is not a multiple of $m'$, we split the sum over $k$ into intervals of length $m'$, of which there are $\ll T^c / m'$. Then lower bounding $\langle kn'/m' \rangle$ by $\| kn'/m' \|$, the distance from $kn'/m'$ to the nearest integer, we can bound the contribution from this case by 
 \[
 T^c \log T \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(n') r(m') n'^{1/2}}{m'^{3/2}} \sum_{1 \leq k < m'} \frac{1}{\| kn'/m' \|} .
 \]
-For $1 \leq k < m'$, the values $kn' \mod m'$ are in bijection with all nonzero residue classes modulo $m'$. Therefore, the innermost sum is $\ll m' \log m'$. Then applying the trivial bound $n'^{1/2} \leq N/n'^{1/2}$ and recombining the sum over $d$ with the sums over $n'$ and $m'$ as is done above, we have the bound
+For $1 \leq k < m'$, the values $kn' \mod m'$ are in bijection with all nonzero residue classes modulo $m'$. Therefore, the innermost sum is $\ll m' \log m'$. Then applying the trivial bound $n'^{1/2} \leq \frac{N}{d n'^{1/2}}$ and recombining the sum over $d$ with the sums over $n'$ and $m'$ as is done above, we have the bound
 \[
 \ll T^c {(\log T)}^2 \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(n') r(m') n'^{1/2}}{m'^{1/2}} \ll T^c N {(\log T)}^2 {\biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)}^2 .
 \]
@@ -497,34 +519,34 @@ We now proceed with handling the main terms in~\eqref{equ:m below kn}. Extractin
 m', d) = 1}} \frac{r(n') r(m') m'^{1/2 + i \delta}}{n'^{1/2 + i \delta}} \sum_{\substack{k \leq {(T/2\pi)}^c \\ m' < k n'}} \frac{\Lambda (k n'/m')}{k^{1 + i \delta}} \\ 
 - \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m') m'^{1/2 + i \delta}}{n'^{1/2 + i \delta}} \sum_{\substack{(T/2\pi)^c < k \leq (T/\pi)^c \\ m' < k n'}} \biggl( \frac{T}{\pi} - k^{1/c} \biggr) \frac{\Lambda (k n'/m')}{k^{1 + i \delta}}.
 \end{multline*}
-In each sum, we only see contributions from when $k$ is a multiple of $m'$, and so writing $k = m'l$ this is equal to
-\begin{equation}\label{equ:LG support step}
-\begin{split}
-\tilde{\mathcal{M}_1} (\delta) \coloneqq & - \frac{T}{2 \pi} \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m')}{n'^{1/2 + i \delta} \sqrt{m'}} \sum_{l \leq {(T/2\pi)}^c / m'} \frac{\Lambda (l n')}{l^{1 + i \delta}}  \\ 
-& - \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m')}{n'^{1/2 + i \delta} \sqrt{m'}} \sum_{(T / 2\pi)^c / m' < l \leq (T/\pi)^c/m'} \biggl( \frac{T}{\pi} - (l m')^{1/c} \biggr) \frac{\Lambda (l n')}{l^{1 + i \delta}} .
-\end{split}
-\end{equation}
+In each sum, we only have contributions from when $k$ is a multiple of $m'$, so writing $k = m'l$, this is equal to
+\begin{multline}\label{equ:LG support step}
+\tilde{\mathcal{M}_1} (\delta) \coloneqq  - \frac{T}{2 \pi} \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m')}{n'^{1/2 + i \delta} \sqrt{m'}} \sum_{l \leq {(T/2\pi)}^c / m'} \frac{\Lambda (l n')}{l^{1 + i \delta}}  \\ 
+ - \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m')}{n'^{1/2 + i \delta} \sqrt{m'}} \sum_{(T / 2\pi)^c / m' < l \leq (T/\pi)^c/m'} \biggl( \frac{T}{\pi} - (l m')^{1/c} \biggr) \frac{\Lambda (l n')}{l^{1 + i \delta}} .
+\end{multline}
 Note that, differentiating in $\delta$ and evaluating at zero, both terms here are imaginary and consist only of positive terms. Isolating the contribution from $n' = 1$ in the first term, we have
 \[
 \mathrm{Im} \bigl( \tilde{\mathcal{M}_1'} (0) \bigr) \geq \frac{T}{2 \pi} \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d) = 1}} \frac{r(m')}{\sqrt{m'}} \sum_{l \leq {(T/2\pi)}^c/m'} \frac{\Lambda (l) \log l}{l} ,
 \]
 Seeing as $m' \leq N \leq T^{c - \varepsilon}$, the innermost sum is $\gg_\varepsilon (\log T)^2$, and so we deduce that
-\[
+\begin{equation}\label{equ: tilde M1 first deriv}
 \mathrm{Im} \bigl( \tilde{\mathcal{M}_1'} (0) \bigr) \geq c_1 T (\log T)^2 \sum_{d \leq N} r(d)^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} ,
-\]
+\end{equation}
 for some positive constant $c_1 > 0$ depending only on $\varepsilon$. We also certainly have
 \[
 \tilde{\mathcal{M}}_1'' (\xi) \ll T (\log T)^2 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m',n' \leq N/d \\ (m',n') = 1 \\ (n' m', d) = 1}} \frac{r(n') r(m')}{\sqrt{n' m'}} \sum_{l \leq {(T/\pi)}^c / m'} \frac{\Lambda (l n')}{l} ,
 \]
 uniformly for $| \xi | \leq 1$. By considering the $\Lambda(l n')$ term, we either have that $n'=1$, or $n'$ is a prime power, and since $r(p^{\beta}) = 0$ for $\beta \geq 2$, $n'$ actually must be prime in this case. Separating into these cases, we deduce that
 \[
-\tilde{\mathcal{M}}_1'' (\xi) \ll T (\log T)^2 \sum_{d \leq N} r(d)^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} \biggl( \log T + \sum_{L^2 \leq p \leq \exp ( (\log L)^2 )} \frac{r(p) \log p}{\sqrt{p}} \sum_{\substack{\beta \geq 0 : \\ p^\beta \leq {(T/2\pi)}^c / m'}} \frac{1}{p^\beta} \biggr) .
+\tilde{\mathcal{M}}_1'' (\xi) \ll T (\log T)^2 \sum_{d \leq N} r(d)^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} \biggl( \log T + \sum_{L^2 \leq p \leq \exp ( (\log L)^2 )} \frac{r(p) \log p}{\sqrt{p}} \sum_{\substack{\beta \geq 0}} \frac{1}{p^\beta} \biggr) .
 \]
 uniformly for $|\xi| \leq 1$. The geometric series over $\beta$ is $\ll 1$, and using the definition of the resonator~\eqref{equ:resonator definition}, the sum over primes is certainly $\ll \log T$. We deduce that
-\[
+\begin{equation}\label{equ: tilde M1 second deriv}
 \tilde{\mathcal{M}}_1'' (\xi) \ll T (\log T)^3 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d)=1}} \frac{r(m')}{\sqrt{m'}} ,
-\]
-uniformly for $|\xi| \leq 1$. Finally, applying the Landau--Gonek formula (Zeros Result~\ref{l:lg}) to the last term in~\eqref{equ:num1}, we find that it is
+\end{equation}
+uniformly for $|\xi| \leq 1$. 
+
+Finally, applying the Landau--Gonek formula (Zeros Result~\ref{l:lg}) to the last term in~\eqref{equ:num1}, we find that it is
 \begin{multline*}
 - \frac{T}{2 \pi} \sum_{\substack{m,n \leq N \\ k \leq N \\ m > kn }} \frac{r(m) r(n) \Lambda (m/kn) n^{1/2 - i \delta}}{k^{i \delta} m^{1/2 - i \delta}} + O \biggl( \log T \log \log T \sum_{\substack{m,n \leq N \\ k \leq N \\ m > kn}} \frac{r(m) r(n) \sqrt{m}}{k \sqrt{n}} \\
 + \log T \sum_{\substack{m,n \leq N \\ k \leq N \\ m > kn}} \frac{r(m) r(n) \sqrt{n}}{\sqrt{m}} \min \Bigl \{ T, \frac{m/kn}{\langle m/kn \rangle} \Bigr\} + \log T \sum_{\substack{m,n \leq N \\ k \leq N \\ m > kn}} \frac{r(m) r(n) \sqrt{n}}{\sqrt{m}} \min \Bigl \{ T, \frac{1}{\log (m/kn)} \Bigr\} \biggr).
@@ -548,26 +570,44 @@ Since the resonator is supported only on square-free integers, the inner sum is 
 \tilde{\mathcal{M}}_2 (\delta) = - \frac{T}{2\pi} \sum_{\substack{n \leq N \\ d \leq N/n \\ (n,d)=1}} {r(n)}^2 \frac{r(d)}{d^{1/2}} \sum_{p \mid d} p^{i \delta} \log p .
 \]
 For $p \mid d$ we know that $\log p \leq (\log L)^2 \ll (\log \log T)^2$. Also using the fact that $\sum_{p \mid d} \log p = \log d$, we have
-\[
+\begin{equation}\label{equ: tilde M2 first deriv}
 \tilde{\mathcal{M}}_2' (0) \ll T (\log T) (\log \log T)^2 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d) = 1}} \frac{r(m')}{\sqrt{m'}},
-\]
+\end{equation}
 and 
-\[
+\begin{equation}\label{equ: tilde M2 second deriv}
 \tilde{\mathcal{M}}_2'' (\xi) \ll T (\log T) (\log \log T)^4 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{m' \leq N/d \\ (m',d) = 1}} \frac{r(m')}{\sqrt{m'}},
-\]
+\end{equation}
 uniformly for $| \xi | \leq 1$. Overall, we deduce from~\eqref{equ:num1} and the preceding estimates that
 \begin{multline*}
 \sum_{T < \gamma \leq 2T} \sum_{k \leq (\gamma / 2 \pi)^c} \frac{| R(\gamma + \delta) |^2}{k^{1/2 + i (\gamma + \delta)}} = \bigl( N(2T) - N(T) \bigr) \sum_{\substack{k \leq N \\ n \leq N/k}} \frac{r(n) r(kn)}{\sqrt{k}} + \tilde{\mathcal{M}}_1 (\delta) + \tilde{\mathcal{M}}_2 (\delta) \\ 
-+ O \Biggl( T (\log T)^2 \biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)^2 \Biggr) .
++ O \Biggl( T (\log T)^2 \biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)^2 \Biggr) ,
 \end{multline*}
-Taking
+where $\tilde{\mathcal{M}}_1 (\delta)$ satisfies~\eqref{equ: tilde M1 first deriv} and~\eqref{equ: tilde M1 second deriv}, and $\tilde{\mathcal{M}}_2 (\delta)$ satisfies~\eqref{equ: tilde M2 first deriv} and~\eqref{equ: tilde M2 second deriv}. Therefore, taking
 \[
 \mathcal{M}_1 (\delta) \coloneqq \bigl( N(2T) - N(T) \bigr) \sum_{\substack{k \leq N \\ n \leq N/k}} \frac{r(n) r(kn)}{\sqrt{k}} + \tilde{\mathcal{M}}_1 (\delta) + \tilde{\mathcal{M}}_2 (\delta),
 \]
-Proposition~\ref{p:numerator1} follows immediately from our estimates on the derivatives of these quantities. % should cite these equations
+Proposition~\ref{p:numerator1} follows immediately.
+\end{proof}
 
 \section{Proof of Proposition~\ref{p:numerator2}}
-In this section, we handle the term
+In this section, we prove Proposition~\ref{p:numerator2}, which we again restate for convenience. The main input to prove this result is Zeros Result~\ref{l:chi term evaluation}. We also make use of Prime Number Result~\ref{l:primes in ap}, for which we use the Generalised Riemann Hypothesis.
+\begin{xproposition}[\ref{p:numerator2}]
+Assume the Generalised Riemann hypothesis. Fix $c \in (0,1)$ and some small $\varepsilon > 0$, and suppose that $T^{\varepsilon} \leq N \leq T^{c/4}, T^{1-c-\varepsilon}$. Then for $|\delta| \leq \frac{1}{\log T}$, we have
+\[
+\sum_{T < \gamma \leq 2T} \sum_{k \leq {(\gamma / 2 \pi)}^{1-c}} \frac{\chi (1/2 + i (\gamma + \delta))}{k^{1/2 - i (\gamma + \delta)}} | R(\gamma + \delta) |^2 = \mathcal{M}_2 (\delta) + O_\varepsilon \biggl( T \prod_{p} \bigl( 1 + r(p)^2 \bigr) \biggr),
+\]
+where the error is uniform in $\delta$, and $\mathcal{M}_2 (\delta)$ is a twice-differentiable function satisfying
+\[
+\mathrm{Im} \bigl( \mathcal{M}_2' (0) \bigr) \geq  c_2 T (\log T)^2 \sum_{d \leq N} r(d)^2 \sum_{\substack{e \leq N/d \\ (e, d) = 1}} \frac{r(e)}{\sqrt{e}},
+\]
+for some positive constant $c_2 > 0$ depending on $\varepsilon, c$, and
+\[
+\mathcal{M}_2'' (\xi) \ll T (\log T)^3 \sum_{d \leq N} {r(d)}^2 \sum_{\substack{e \leq N/d \\ (e, d) = 1}} \frac{r(e)}{\sqrt{e}},
+\]
+uniformly for $|\xi| \leq \frac{1}{\log T}$.
+\end{xproposition}
+\begin{proof}[Proof of Proposition~\ref{p:numerator2}]
+The left-hand side in our proposition is equal to
 \[
 \sum_{T < \gamma \leq 2T} \sum_{n , m \leq N} \sum_{k \leq (\gamma / 2 \pi)^{1-c}} \frac{r(m) r(n)}{\sqrt{k}} \chi(1/2 + i (\gamma + \delta)) \biggl(\frac{km}{n}\biggr)^{i(\gamma + \delta)} .
 \]
@@ -578,7 +618,7 @@ Bringing the sum over $\gamma$ to the inside, this is equal to
 &\sum_{m,n \leq N} r(m) r(n) \sum_{( T/2 \pi )^{1-c} < k \leq ( T/\pi )^{1-c}} \frac{1}{\sqrt{k}} \sum_{2\pi k^{\frac{1}{1-c}} \leq \gamma \leq 2T} \chi (1/2 + i (\gamma + \delta)) \biggl( \frac{km}{n} \biggr)^{i (\gamma + \delta)} .
 \end{split}
 \end{equation}
-Applying Zeros Result~\ref{l:chi term evaluation} to the innermost sum, we find that~\eqref{equ:chi term} is
+Applying Zeros Result~\ref{l:chi term evaluation} to the innermost sums, we find that~\eqref{equ:chi term} is
 \begin{equation*}
 \begin{split}
 - \sum_{k \leq {(T/2\pi)}^{1-c}} \sum_{m,n \leq N} \frac{r(m) r(n) \sqrt{m}}{\sqrt{n}} \sum_{l: \, l \in (\frac{Tn}{2 \pi k m}, \frac{Tn}{\pi k m}]} \Lambda(l) l^{-i\delta} \e \biggl( \frac{kml}{n} \biggr) \\ 
@@ -589,8 +629,7 @@ plus an error of size
 \[
 E_1 = \bigl( \sqrt{T} (\log T)^3 + T^{1-c} \log T \bigr) \sum_{m,n \leq N} \frac{r(m) r(n) \sqrt{m}}{\sqrt{n}} \ll N (T^{1-c} + \sqrt{T}) (\log T)^3 \biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)^2 .
 \]
-Since we are assuming that $N \leq T^{c/4}$, this error will be acceptable. % say what error term we are aiming for
-For the main term, we write $m = m' d$ and $n = n' d$ where $d = (m,n)$. We then have 
+Since we are assuming that $N \leq T^{c/4}$, this error is certainly acceptable (this can be seen by completing the above sum and comparing Euler products). For the main term, we write $m = m' d$ and $n = n' d$ where $d = (m,n)$. We then have 
 \begin{multline}\label{equ:before mod n'}
 - \sum_{k \leq {(T/2\pi)}^{1-c}} \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(m') r(n') \sqrt{m'}}{\sqrt{n'}} \sum_{l: \, l \in (\frac{Tn'}{2 \pi k m'}, \frac{Tn'}{\pi k m'}]} \Lambda(l) l^{-i\delta} \e \biggl( \frac{km'l}{n'} \biggr) \\ 
 - \sum_{(T/2 \pi)^{1-c} < k \leq {(T/\pi)}^{1-c}} \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(m') r(n') \sqrt{m'}}{\sqrt{n'}} \sum_{l: \, l \in (\frac{k^{\frac{c}{1-c}} n'}{m'}, \frac{Tn'}{\pi k m'}]} \Lambda(l) l^{-i\delta} \e \biggl( \frac{km'l}{n'} \biggr).
@@ -599,7 +638,7 @@ We now consider the residue class of $l$ modulo $n'$. We write
 \[
 \sum_{l: \, l \in (\frac{Tn'}{2 \pi k m'}, \frac{Tn'}{\pi k m'}]} \Lambda(l) l^{-i\delta} \e \biggl( \frac{km'l}{n'} \biggr) = \sum_{b=0}^{n'-1} \e \biggl( \frac{km'b}{n'} \biggr)  \sum_{\substack{l: \, l \in (\frac{Tn'}{2 \pi k m'}, \frac{Tn'}{\pi k m'}] \\ l \equiv b \mod n'}} \Lambda(l) l^{-i\delta} .
 \]
-Since the contribution from non-coprimes residue classes is $\ll \sum_{d | n'} \Lambda(d) = \log n'$ the above is equal to
+Since the contribution from non-coprime residue classes is $\ll \sum_{d | n'} \Lambda(d) = \log n'$ the above is equal to
 \[
 \sum_{(b,n')=1} \e \biggl( \frac{km'b}{n'} \biggr)  \sum_{\substack{l: \, l \in (\frac{Tn'}{2 \pi k m'}, \frac{Tn'}{\pi k m'}] \\ l \equiv b \mod n'}} \Lambda(l) l^{-i\delta} + O ( \log n' ) .
 \]
@@ -614,13 +653,13 @@ Similarly, we have
 \end{multline*}
 The contribution of the ``big Oh'' terms to~\eqref{equ:before mod n'} is
 \[
-E_2 = T^{1 - \frac{c}{2}} {(\log T)}^2 \sum_{m,n \leq N} r(m) r(n) m \ll T^{1 - \frac{c}{2}} N^2 {(\log T)}^2 \biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)^2 .
+E_2 = T^{1 - \frac{c}{2}} {(\log T)}^2 \sum_{m,n \leq N} r(m) r(n) n \ll T^{1 - \frac{c}{2}} N^2 {(\log T)}^2 \biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)^2 .
 \]
-Again, since $N \leq T^{c/4}$, this error term will be dominated by the error in Proposition~\ref{p:numerator2} (this can be seen by completing the above sum and comparing Euler products). To evaluate the main terms, we first note that the innermost sum, known as Ramanujan's sum, satisfies $\sum_{(b,n')=1} \e \bigl( \frac{km'b}{n'} \bigr) = \mu \bigl( n' / (k m', n') \bigr) \varphi(n') / \varphi \bigl( n' / (k m', n') \bigr) $ (see~\cite[Theorem~4.1]{MVmultnt}). Since $n'$ is square-free and coprime to $m'$, this is equal to $\mu ( n' ) \mu( (k, n') ) \varphi ( (k, n') )$. We deduce that~\eqref{equ:before mod n'} is
+Again, since $N \leq T^{c/4}$, this error term will be dominated by the error in Proposition~\ref{p:numerator2}. To evaluate the main terms, we first note that the innermost sum, known as Ramanujan's sum, satisfies $\sum_{(b,n')=1} \e \bigl( \frac{km'b}{n'} \bigr) = \mu \bigl( n' / (k m', n') \bigr) \varphi(n') / \varphi \bigl( n' / (k m', n') \bigr) $ (see~\cite[Theorem~4.1]{MVmultnt}). Since $n'$ is square-free and coprime to $m'$, this is equal to $\mu ( n' ) \mu( (k, n') ) \varphi ( (k, n') )$. We deduce that~\eqref{equ:before mod n'} is
 \begin{multline*}
 - \frac{1}{1 - i \delta} \sum_{k \leq (T/2\pi)^{1-c}} \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(m') r(n') \sqrt{m'}}{\varphi(n') \sqrt{n'}} \\ 
 \times \biggl( \Bigl( \frac{Tn'}{\pi k m'} \Bigr)^{1 - i \delta} (1 - 2^{-1+i \delta}) \biggr) \mu ( n' ) \mu( (k, n') ) \varphi ( (k, n') )  \\ 
-- \frac{1}{1 - i \delta} \sum_{(T/2 \pi)^{1-c} \leq k \leq (T/\pi)^{1-c}} \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(m') r(n') \sqrt{m'}}{\varphi(n') \sqrt{n'}} \\ 
+- \frac{1}{1 - i \delta} \sum_{(T/2 \pi)^{1-c} < k \leq (T/\pi)^{1-c}} \sum_{d \leq N} r(d)^2 \sum_{\substack{m',n' \leq N/d \\ (m',n')=1 \\ (m'n', d) = 1}} \frac{r(m') r(n') \sqrt{m'}}{\varphi(n') \sqrt{n'}} \\ 
 \times \biggl( \Bigl( \frac{Tn'}{\pi k m'} \Bigr)^{1 - i \delta} - \Bigl( \frac{k^{\frac{c}{1-c}} n' }{m'} \Bigr)^{1 - i \delta} \biggr) \mu ( n' ) \mu( (k, n') ) \varphi ( (k, n') ) .
 \end{multline*}
 Letting $n' = n'' e$ and $k = k' e$, where $e = (k,n')$ (which additionally introduces the constraints $(n'', k')=1$, and $(n'', e)=1$, where this second condition follows from the fact that $n'$ is square-free), this is
@@ -642,7 +681,7 @@ E_3 & = T N^{- \beta} \log T \sum_{d \leq N} r(d)^2 d^\beta \sum_{\substack{m' \
 Quotienting out by $\prod_p \bigl( 1 + r(p)^2 \bigr)$ and taking $\beta = \frac{1}{(\log L)^3}$, one is able to deduce (similarly to in the proof of the lower bound of~\cite[Theorem~2.1]{SoundararajanRes}) that this is
 \begin{align*}
 & \ll T \log T\prod_{p} \bigl( 1 + r(p)^2 \bigr) \exp \biggl( - \beta \log N + \sum_{L^2 \leq p \leq \exp (( \log L)^2)} \frac{(p^{\beta } - 1 ) L^2}{p (\log p)^2} + O \biggl( \frac{L^2}{(\log L)^6} \biggr) \biggr) \\
-& \ll T \log T\prod_{p} \bigl( 1 + r(p)^2 \bigr) \exp \Bigl( - \frac{1}{2} \frac{\log N}{(\log \log N)^3} \Bigr) \ll T \prod_{p} \bigl( 1 + r(p)^2 \bigr) .
+& \ll T \log T\prod_{p} \bigl( 1 + r(p)^2 \bigr) \exp \Bigl( - \frac{\log N}{(\log \log N)^4} \Bigr) \ll T \prod_{p} \bigl( 1 + r(p)^2 \bigr) .
 \end{align*}
 Similarly, we can complete the sums over $m'$ and obtain an error of the same size. As previously mentioned, the errors $E_1$ and $E_2$ are dominated by this error, and we are left with 
 \[
@@ -677,7 +716,7 @@ and
 \[
 \frac{g_2'(\delta)}{g_2 (\delta)} = - i \log \biggl( \frac{T}{\pi k'} \biggr) + \frac{i}{1 - i \delta} - i \frac{\log \bigl( T / \pi (k' e)^{1/(1-c)} \bigr)}{\bigl( T / \pi (k' e)^{1/(1-c)} \bigr)^{1 - i \delta} - 1} + S(\delta).
 \]
-In the case where $k' = (T/\pi)^{1-c}/e$ this is undefined, but in such a case we have $g_2 (\delta) \equiv 0$, so this does not cause any issues in the proceeding calculations. A short calculation shows that
+In the case where $k' = (T/\pi)^{1-c}/e$, this is undefined, but in such a case we have $g_2 (\delta) \equiv 0$, so this does not cause any issues in the subsequent calculations. A short calculation shows that
 \[
 S(\delta) \ll \sum_{L^2 \leq p \leq \exp ((\log L)^2)} \frac{(\log p) r(p)}{\sqrt{p}} \ll L \log \log L \ll (\log T)^{2/3},
 \]
@@ -713,10 +752,11 @@ by a short calculation using the Euler product. We deduce that
 \[
 \mathcal{M}_2'' (\xi) \ll T (\log T)^3 \sum_{d \leq N} r(d)^2 \sum_{\substack{e \leq N/d \\ (e, d) = 1}} \frac{r(e)}{\sqrt{e}}.
 \]
-uniformly for $|\xi| \leq \frac{1}{\log T}$ (in fact, it holds uniformly for $\xi \in \R$), as required.
-\section{Proof of Proposition~\ref{p:denominator}} % As in thesis, make this actually read as Proposition 3
-In this section, we prove Proposition~\ref{p:denominator}, which we recall now.
-\begin{xproposition}[Denominator]
+uniformly for $|\xi| \leq \frac{1}{\log T}$, as required.
+\end{proof}
+\section{Proof of Proposition~\ref{p:denominator}}
+In this section, we prove Proposition~\ref{p:denominator}, which we recall now. As with Proposition~\ref{p:numerator1}, this follows quite quickly from the Landau--Gonek formula, Zeros Result~\ref{l:lg}.
+\begin{xproposition}[\ref{p:denominator}]
 Assume the Riemann hypothesis. Suppose that $\delta \in \R$ and $\log T < N \leq \sqrt{T}$. We have
 \[
 \sum_{T < \gamma \leq 2T} |R(\gamma + \delta)|^2 = \bigl( 1 + o(1) \bigr) \frac{T}{2 \pi} (\log T ) \prod_{p} \Bigl( 1 + r(p)^2 \Bigr),
@@ -773,17 +813,16 @@ Inserting these estimates into~\eqref{equ:denomerror}, we have
 \sum_{T < \gamma \leq 2T} |R(\gamma + \delta)|^2 = \bigl( N(2T) - N(T) \bigr) \sum_{n \leq N} r(n)^2 \\ 
 + O \biggl( T (\log T)^{2/3} \sum_{n \leq N} {r(n)}^2 + N^2 \log T {\biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)}^2 \biggr),
 \end{multline}
-where the implied constant does not depend on $\delta$.
-By Rankin's trick, for any $\sigma > 0$, we have 
+where the implied constant does not depend on $\delta$. By Rankin's trick, for any $\sigma > 0$, we have 
 \[
 \sum_{n \leq N} r(n)^2 = \prod_{p} \Bigl( 1 + r(p)^2 \Bigr) + O \biggl( N^{-\sigma} \prod_{p} \Bigl( 1 + r(p)^2 p^{\sigma} \Bigr) \biggr).
 \]
 Taking $\sigma = \frac{1}{(\log L)^3}$ (similarly to as is done in the previous section) and using the resonator coefficients~\eqref{equ:resonator definition}, the error term is
 \begin{align*}
 & \ll N^{-\sigma} \prod_{p} \Bigl( 1 + r(p)^2 \Bigr) \prod_{L^2 \leq p \leq \exp ((\log L)^2)} \biggl( 1 + \frac{(p^{\sigma}-1) L^2}{p (\log p)^2} \biggr) \\ 
-&\ll \exp \Bigl( - \frac{1}{2} \frac{\log N}{(\log \log N)^3} \Bigr) \prod_{p} \Bigl( 1 + r(p)^2 \Bigr).
+&\ll \exp \Bigl( - \frac{\log N}{(\log \log N)^4} \Bigr) \prod_{p} \Bigl( 1 + r(p)^2 \Bigr).
 \end{align*}
-Inserting this bound into~\eqref{equ:R^2 before completion} and applying the Riemann--Von-Mangoldt formula to obtain $N(2T) - N(T) = \frac{T}{2 \pi} \log T + O(T)$ (see~\cite[Corollary~14.3]{MVmultnt}), we have
+Inserting this bound into~\eqref{equ:R^2 before completion} and applying the Riemann--von Mangoldt formula to obtain $N(2T) - N(T) = \frac{T}{2 \pi} \log T + O(T)$ (see~\cite[Corollary~14.3]{MVmultnt}), we have
 \[
 \sum_{T < \gamma \leq 2T} |R(\gamma + \delta)|^2 = \bigl( 1 + o(1) \bigr)\frac{T }{2\pi}(\log T ) \prod_{p} \Bigl( 1 + r(p)^2 \Bigr)
 + O \biggl(N^2 \log T {\biggl( \sum_{n \leq N} \frac{r(n)}{\sqrt{n}} \biggr)}^2 \biggr),
@@ -794,7 +833,6 @@ for some $o(1)$ term that goes to zero uniformly for $N$ in our range. Completin
 \]
 It follows from a straightforward calculation with the resonator coefficients~\eqref{equ:resonator definition} that the first term dominates, thus completing the proof of the proposition.
 \end{proof}
-% Put acknowledgement
 
 \subsubsection*{Rights Retention}
 For the purpose of open access, the author has applied a Creative Commons Attribution (CC-BY) licence to any Author Accepted Manuscript version arising from this submission.
