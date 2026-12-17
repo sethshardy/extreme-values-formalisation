@@ -1,6 +1,6 @@
-# HardyNearZeros
+This folder contains an AI formalisation of *A Note on Extreme Values of the Riemann Zeta Function Near Zeros*, available at https://arxiv.org/abs/2612.26363
 
-*A Note on Extreme Values of the Riemann Zeta Function Near Zeros* available at https://arxiv.org/abs/2612.26363
+Below is an AI generated guide to the folder, detailing how the manuscript corresponds to the formalisation.
 
 **Start with the [paper-to-Lean guide](docs/PAPER_GUIDE.md).** It follows the
 manuscript's named results and points to each exact statement and proof.
