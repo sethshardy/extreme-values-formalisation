@@ -1,0 +1,37 @@
+{
+  "tree_sha": "7a6c54833259a5c9cc56adbf04be893272b191bd",
+  "local_project_files": 251,
+  "remote_files": 251,
+  "identical_files": 248,
+  "newline_only": [],
+  "missing": [
+    ".gitattributes",
+    ".github/workflows/lean-verification.yml",
+    ".gitignore"
+  ],
+  "extra": [
+    "scripts/__pycache__/check.cpython-312.pyc",
+    "validation/local-audit.log",
+    "validation/local-build.log"
+  ],
+  "different": [],
+  "expected_lean_sources": 161,
+  "missing_lean_sources": [],
+  "changed_lean_sources": [],
+  "extra_lean_sources": [],
+  "remote_file_counts": {
+    "HardyNearZeros.lean": 1,
+    "HardyNearZeros": 96,
+    "HardySupport": 64,
+    "README.md": 1,
+    "archive": 2,
+    "docs": 8,
+    "lake-manifest.json": 1,
+    "lakefile.lean": 1,
+    "lean-toolchain": 1,
+    "scripts": 7,
+    "source": 2,
+    "third_party": 3,
+    "validation": 64
+  }
+}
