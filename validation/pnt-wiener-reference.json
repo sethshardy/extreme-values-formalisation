@@ -1,8 +1,0 @@
-{
-  "commit": "23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e",
-  "url": "https://raw.githubusercontent.com/AlexKontorovich/PrimeNumberTheoremAnd/23b6db9d0c3ecc6093fe86b360b854b3e4ea2a9e/PrimeNumberTheoremAnd/Wiener.lean",
-  "reference": "validation/library-reference/PNT422_Wiener.lean.txt",
-  "sha256": "d5438cc01d806a55e88e2cd76d971f979757db52f76a1d08f04c15a39319df7a",
-  "bytes": 125989,
-  "status": "REFERENCE_ONLY_NOT_COMPILED"
-}

@@ -1,8 +1,0 @@
-{
-  "commit": "0867942e5a66912b3b3a2fe9d7f7201ead9bbdde",
-  "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0867942e5a66912b3b3a2fe9d7f7201ead9bbdde/Mathlib/NumberTheory/LSeries/WienerIkehara.lean",
-  "reference": "validation/library-reference/Mathlib-WienerIkehara.lean.txt",
-  "sha256": "9b9ca1808e4ade0b5f451a28e97c0bb1eb633f0248c32294cb265b51d642fe61",
-  "bytes": 36647,
-  "status": "REFERENCE_ONLY_NOT_COMPILED"
-}
